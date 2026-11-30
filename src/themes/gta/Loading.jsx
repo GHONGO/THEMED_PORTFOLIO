@@ -15,7 +15,7 @@ export default function Loading({ onDone, short = false }) {
 
     useEffect(() => {
         const quick = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        const t0 = performance.now(), dur = quick ? 300 : short ? 1300 : 2400
+        const t0 = performance.now(), dur = quick ? 300 : short ? 3000 : 4200
         let id
         const step = (t) => {
             const p = Math.min(1, (t - t0) / dur)

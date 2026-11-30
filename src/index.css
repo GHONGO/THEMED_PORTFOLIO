@@ -12,46 +12,6 @@ html, body {
   overflow-x: hidden;
 }
 
-.app-loading {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 14px;
-  background: #f7f8f6;
-  color: #17211b;
-  font: 600 1rem/1.4 Inter, sans-serif;
-}
-
-.app-loading--gta {
-  background:
-    radial-gradient(800px 400px at 50% 40%, rgba(47, 157, 84, 0.22), transparent 70%),
-    #060908;
-  color: #ecece6;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.app-loading__spinner {
-  width: 30px;
-  height: 30px;
-  border: 3px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: app-loading-spin 0.8s linear infinite;
-}
-
-@keyframes app-loading-spin {
-  to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-loading__spinner { animation: none; }
-}
-
 html {
   scroll-behavior: smooth;
 }
