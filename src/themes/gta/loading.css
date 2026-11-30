@@ -1,0 +1,110 @@
+.g-loading {
+  --skyline: none;
+  --g-green: #5be37a;
+  --g-green-d: #2f9d54;
+  --g-dim: #9ba89f;
+  --f-display: 'Bebas Neue', 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --f-ui: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  color: #ecece6;
+  font-family: var(--f-ui);
+  text-align: center;
+  background:
+    radial-gradient(800px 400px at 50% 40%, rgba(47, 157, 84, 0.22), transparent 70%),
+    #060908;
+}
+
+.g-loading > :not(.g-rain) {
+  position: relative;
+  z-index: 1;
+}
+
+.g-loading .g-logo {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f4f4ee;
+  text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.g-loading .g-load-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--g-green);
+}
+
+.g-loading .g-load-bar {
+  width: min(420px, 80vw);
+  height: 12px;
+  padding: 2px;
+  border: 2px solid var(--g-green-d);
+}
+
+.g-loading .g-load-bar i {
+  display: block;
+  height: 100%;
+  background: var(--g-green);
+  box-shadow: 0 0 10px var(--g-green);
+}
+
+.g-loading .g-load-pct,
+.g-loading .g-load-tip {
+  margin: 0;
+}
+
+.g-loading .g-load-pct {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--g-dim);
+}
+
+.g-loading .g-load-tip {
+  max-width: 36ch;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #cfd6cf;
+}
+
+.g-loading .g-btn {
+  padding: 9px 20px;
+  border: 1px solid #586e5f;
+  background: #0f1613;
+  font: 700 1rem var(--f-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #cfd6cf;
+  cursor: pointer;
+}
+
+.g-loading .g-btn:hover {
+  filter: brightness(1.18);
+}
+
+.g-loading .g-btn:focus-visible {
+  outline: 2px solid var(--g-green);
+  outline-offset: 3px;
+}
+
+.g-loading .g-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}

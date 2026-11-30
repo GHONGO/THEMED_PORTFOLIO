@@ -2,8 +2,6 @@ import React, { useEffect, useMemo } from 'react'
 import { FaHome, FaFolderOpen, FaSyncAlt, FaCompass } from 'react-icons/fa'
 import Header from './Header'
 import Rain from './Rain'
-import Loading from './Loading'
-import useIntro from './useIntro'
 import CityMap from './CityMap'
 import { suggest } from './lookup'
 import { unlock } from './game'
@@ -13,7 +11,6 @@ export default function GtaNotFound() {
     const path = useMemo(() => (raw.length > 26 ? `${raw.slice(0, 25)}...` : raw), [raw])
     const match = useMemo(() => suggest(raw), [raw])
     useEffect(() => { unlock('lost') }, [])
-    const [intro, finishIntro] = useIntro()
 
     return (
         <div className="gta g-404">
@@ -41,7 +38,6 @@ export default function GtaNotFound() {
                     <button type="button" onClick={() => window.location.reload()} className="g-act cut-a"><FaSyncAlt aria-hidden="true" /><span>Retry mission<small>(Reload)</small></span></button>
                 </div>
             </main>
-            {intro && <Loading onDone={finishIntro} short={intro === 'switch'} />}
         </div>
     )
 }

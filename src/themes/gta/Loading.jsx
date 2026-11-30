@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Rain from './Rain'
+import './loading.css'
 
 const TIPS = [
     'Tip: Hire the developer. Skip the heist.',

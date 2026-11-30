@@ -6,8 +6,6 @@ import About from './About'
 import Projects from './Projects'
 import Certifications from './Certifications'
 import Contact from './Contact'
-import Loading from './Loading'
-import useIntro from './useIntro'
 import { CertStrip } from './parts'
 import { earn, visit } from './game'
 import { sections } from '../../data/nav'
@@ -24,7 +22,6 @@ const read = () => {
 export default function GtaLayout() {
     const [active, setActive] = useState(read)
     const [wipe, setWipe] = useState(null)
-    const [intro, finishIntro] = useIntro()
     const main = useRef(null)
     const prev = useRef(active)
     const current = useRef(active)
@@ -77,7 +74,6 @@ export default function GtaLayout() {
             {active === 'home' && <CertStrip heading />}
             {active === 'contact' && <CertStrip />}
             {wipe && <div key={wipe.key} className="g-wipe" aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setWipe(null) }}><span>{wipe.label}</span></div>}
-            {intro && <Loading onDone={finishIntro} short={intro === 'switch'} />}
         </div>
     )
 }
