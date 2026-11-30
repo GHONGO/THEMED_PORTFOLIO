@@ -29,7 +29,11 @@ export default function ThemeProvider({ children }) {
 
     const value = useMemo(() => ({
         theme,
-        setTheme,
+        // choosing a *different* theme leaves a one-time note so that theme can play its intro (see gta/useIntro.js)
+        setTheme: (next) => {
+            if (next !== theme) { try { sessionStorage.setItem('theme-switched', next) } catch { /* ignore */ } }
+            setTheme(next)
+        },
         mode,
         toggleMode: () => setMode(m => (m === 'dark' ? 'light' : 'dark')),
     }), [theme, mode])

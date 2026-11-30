@@ -69,19 +69,23 @@ function CityArt({ pin, path, heat }) {
             <g className="g-heat" opacity={heat ? 1 : 0}>
                 <rect width={WORLD.w} height={WORLD.h} fill="#06100f" opacity=".55" />
                 {heatSpots.map((h, i) => <circle key={i} cx={h.x} cy={h.y} r={h.r} fill="url(#g-heat)" opacity={h.o} />)}
-                <circle cx={pin.x} cy={pin.y} r="120" fill="url(#g-heat)" />
+                {pin && <circle cx={pin.x} cy={pin.y} r="120" fill="url(#g-heat)" />}
             </g>
 
-            <path d={`M${pin.x} ${pin.y}L${SAFEHOUSE.x} ${SAFEHOUSE.y}`} className="g-route" />
-            <g transform={`translate(${SAFEHOUSE.x} ${SAFEHOUSE.y})`}>
-                <path d="M-9 2L0-8L9 2V9H-9Z" fill="#071419" stroke="#38e1f2" strokeWidth="2" />
-                <text y="-14" textAnchor="middle" fontSize="11" className="g-lbl g-lbl--c">Safehouse</text>
-            </g>
-            <g transform={`translate(${pin.x} ${pin.y})`}>
-                <circle r="16" className="g-pin-ring" />
-                <circle r="5" fill="#ef4444" />
-                <text x="22" y="4" fontSize="12" className="g-lbl g-lbl--r">404 {path}</text>
-            </g>
+            {pin && (
+                <>
+                    <path d={`M${pin.x} ${pin.y}L${SAFEHOUSE.x} ${SAFEHOUSE.y}`} className="g-route" />
+                    <g transform={`translate(${SAFEHOUSE.x} ${SAFEHOUSE.y})`}>
+                        <path d="M-9 2L0-8L9 2V9H-9Z" fill="#071419" stroke="#38e1f2" strokeWidth="2" />
+                        <text y="-14" textAnchor="middle" fontSize="11" className="g-lbl g-lbl--c">Safehouse</text>
+                    </g>
+                    <g transform={`translate(${pin.x} ${pin.y})`}>
+                        <circle r="16" className="g-pin-ring" />
+                        <circle r="5" fill="#ef4444" />
+                        <text x="22" y="4" fontSize="12" className="g-lbl g-lbl--r">404 {path}</text>
+                    </g>
+                </>
+            )}
         </>
     )
 }

@@ -566,3 +566,51 @@ html[data-theme='gta'] #root {
   .gta *, .gta *::before, .gta *::after { animation: none !important; transition: none !important; }
   .g-strip { overflow-x: auto; }
 }
+
+/* ==========================================================================
+   Weather, pause menu, projects-map extras
+   ========================================================================== */
+.g-rain { position: fixed; inset: 0; z-index: 90; width: 100%; height: 100%; pointer-events: none; }
+.g-rain--abs { position: absolute; z-index: -1; }
+
+.g-menu-btn { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--g-edge); background: #0d1411; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d8dcd5; }
+.g-menu-btn:hover { border-color: var(--g-green); color: var(--g-green); }
+.g-menu-btn kbd, .g-controls kbd { padding: 0 6px; border: 1px solid var(--g-edge); border-radius: 3px; background: #0a100d; font-family: var(--f-ui); font-size: 0.8rem; font-weight: 600; color: var(--g-dim); }
+
+/* Tailwind's reset removes the browser's default dialog centring (margin: auto) - put it back */
+.g-brief, .g-pause { margin: auto; }
+
+.g-pause { --edge: var(--g-green-d); --fill: #0b110e; width: min(720px, calc(100vw - 24px)); height: min(640px, calc(100dvh - 24px)); padding: 0; border: 0; color: var(--g-text); font-family: var(--f-ui); overflow: hidden; }
+.g-pause[open] { display: flex; }
+.g-pause::backdrop { background: rgba(3, 6, 5, 0.82); backdrop-filter: blur(4px); }
+.g-pause-in { display: flex; flex-direction: column; gap: 14px; width: 100%; min-height: 0; padding: clamp(16px, 3vw, 26px); }
+.g-pause-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.g-pause-body { flex: 1; min-height: 0; overflow: auto; display: grid; align-content: start; gap: 14px; padding-right: 4px; }
+.g-statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.g-statgrid .g-stat { min-width: 0; }
+
+.g-ach { display: grid; gap: 8px; }
+.g-ach li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--g-edge-dim); background: rgba(255, 255, 255, 0.02); }
+.g-ach li > svg { flex: none; width: 16px; height: 16px; color: var(--g-green); }
+.g-ach li > span { flex: 1; min-width: 0; font-weight: 500; color: #cfd6cf; }
+.g-ach li b { font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: #f1f1ec; }
+.g-ach li small { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--g-green); }
+.g-ach li[data-done='false'] { opacity: 0.55; }
+.g-ach li[data-done='false'] > svg, .g-ach li[data-done='false'] small { color: var(--g-dim); }
+
+.g-controls { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0; align-items: center; }
+.g-controls dt { justify-self: start; }
+.g-controls dd { margin: 0; font-weight: 500; color: #cfd6cf; }
+.g-settings { display: grid; gap: 18px; }
+.g-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--g-edge-dim); }
+.g-setting > span { font-family: var(--f-display); font-size: 1.5rem; letter-spacing: 0.03em; text-transform: uppercase; }
+
+.g-pinlist { margin-top: 2px; }
+.g-pinlist .g-chip { display: inline-flex; align-items: center; }
+.g-dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+
+@media (max-width: 480px) {
+  .g-hud .theme-switch { display: none; } /* it lives in the pause menu on phones */
+  .g-menu-btn { padding: 4px 10px; }
+}
+@media (hover: none) { .g-menu-btn kbd { display: none; } }

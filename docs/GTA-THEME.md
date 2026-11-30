@@ -14,8 +14,11 @@ and nothing here leaks into Classic (all styles are scoped under `.gta`).
 | `MissionCard.jsx` | A project shown as a "mission". "Select mission" opens its briefing |
 | `Briefing.jsx` | Mission briefing, built on a native `<dialog>` (Esc, backdrop click, focus trap for free) |
 | `parts.jsx` | Shared bits: `Portrait`, hexagon `Hex` badge, scrolling `CertStrip` |
-| `Loading.jsx` | First-visit "Loading Los Santos..." screen (skippable) |
-| `game.js` | Tiny persisted store: money earned, achievements, screens visited |
+| `Loading.jsx` | Loading screen (skippable). `useIntro.js` decides when it shows: first visit, and every theme switch |
+| `game.js` | Tiny persisted store: money, achievements, screens visited, weather |
+| `Rain.jsx` | Canvas weather: clear / rain / storm (with lightning). Also rains on the loading screen |
+| `PauseMenu.jsx` | Esc / Menu button: stats, achievements, controls, settings (theme, weather, reset) |
+| `ProjectMap.jsx` | The projects as a city map: districts = categories, pins = missions |
 | `GtaNotFound.jsx` | The 404 page: title, map, "Did you mean...?" lookup, three action buttons |
 | `lookup.js` | Matches a mistyped path to the closest real screen (aliases + edit distance) |
 | `CityMap.jsx` | The interactive map and its overlays (stars, controls, radio, callout) |
@@ -51,10 +54,12 @@ working.
 | Feature | Behaviour |
 |---------|-----------|
 | Money | Starts at `$106800`. +$25 for each new screen, plus achievement rewards. Counts up smoothly |
-| Achievements (8) | Full tour, Mission briefing, Data pack, Decrypted, Direct dispatch, Lost in Los Santos, Ghost, Air support down |
+| Achievements (10) | Full tour, Mission briefing, Cartographer, Data pack, Decrypted, Direct dispatch, Weather report, Lost in Los Santos, Ghost, Air support down |
 | Persistence | `localStorage` key `gta-game` (money earned, unlocked achievements, screens seen) |
-| Loading screen | First visit only (`gta-loaded` flag). Skip with the button, Enter, or Esc |
-| Shortcuts | Keys 1-5. Ignored while typing in a form field or when a dialog is open |
+| Loading screen | Long version on the first visit (`gta-loaded` flag), short version (~1.3 s) every time you switch to the theme (`useIntro.js`), none on plain reloads. Skip with the button, Enter, or Esc |
+| Shortcuts | **1-5** switch screens, **R** cycles the weather, **Esc** opens the pause menu. Ignored while typing in a form field or when a dialog is open |
+| Weather | Clear / Rain / Storm, saved with the game state. Off for visitors who prefer reduced motion |
+| Pause menu | Four tabs: Stats, Achievements (locked/unlocked), Controls, Settings. The Menu button replaces Esc on phones |
 
 To add an achievement, add an entry to `achievements` in `game.js`, then call `unlock('id')`
 wherever the action happens.
@@ -99,3 +104,15 @@ wherever the action happens.
 | Map layout, district names | `cityArt.jsx` |
 | Helicopter speed, lock time, evade time | `useChopper.js` (`speed`, `s.lock >= 0.9`, `s.evade >= 10`) |
 | Chatter lines | `CityMap.jsx` |
+
+## Projects map
+
+The Projects screen has two views: **City map** (default) and **Dossier** (the card grid).
+The map reuses the 404 engine (`cityArt.jsx` + `useCamera.js`) without the helicopter.
+
+- Each project category is a district (`DISTRICTS` in `world.js`). Pins are placed automatically
+  around their district centre by `projectPins()`.
+- Pin colour = difficulty (grey when the project is "coming soon"). Click a pin to open its briefing.
+- Picking a category chip flies the camera to that district (`focus()` in `useCamera.js`).
+- The same missions are listed as buttons under the map for keyboard and screen-reader users.
+- To add a district, add it to `DISTRICTS` (and a label in `cityArt.jsx` if you want a name on the map).

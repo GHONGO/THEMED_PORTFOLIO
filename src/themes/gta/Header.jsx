@@ -3,6 +3,7 @@ import './gta.css'
 import ThemeSwitcher from '../../components/ThemeSwitcher'
 import { sections } from '../../data/nav'
 import { Radar, Money, Toasts } from './Hud'
+import PauseMenu from './PauseMenu'
 
 // Fonts load via a <link> (not a CSS @import) so a blocked/failed font request can never
 // take the whole theme down with it - the CSS falls back to system condensed fonts.
@@ -45,6 +46,7 @@ export default function Header({ active }) {
             <div className="g-hud">
                 <ThemeSwitcher />
                 <span className="g-keys" aria-hidden="true">Keys 1-5</span>
+                <PauseMenu />
                 <Radar />
                 <Money />
             </div>

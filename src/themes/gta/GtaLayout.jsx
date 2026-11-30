@@ -1,11 +1,13 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Header from './Header'
+import Rain from './Rain'
 import Home from './Home'
 import About from './About'
 import Projects from './Projects'
 import Certifications from './Certifications'
 import Contact from './Contact'
 import Loading from './Loading'
+import useIntro from './useIntro'
 import { CertStrip } from './parts'
 import { earn, visit } from './game'
 import { sections } from '../../data/nav'
@@ -18,20 +20,14 @@ const read = () => {
     const h = window.location.hash.slice(1)
     return ids.includes(h) ? h : 'home'
 }
-const LOADED = 'gta-loaded'
 
 export default function GtaLayout() {
     const [active, setActive] = useState(read)
     const [wipe, setWipe] = useState(null)
-    const [loading, setLoading] = useState(() => { try { return !localStorage.getItem(LOADED) } catch { return false } })
+    const [intro, finishIntro] = useIntro()
     const main = useRef(null)
     const prev = useRef(active)
     const current = useRef(active)
-
-    const finishLoading = useCallback(() => {
-        try { localStorage.setItem(LOADED, '1') } catch { /* ignore */ }
-        setLoading(false)
-    }, [])
 
     // hash change -> short "mission" wipe, swap the screen while the bars cover it
     useEffect(() => {
@@ -74,13 +70,14 @@ export default function GtaLayout() {
     return (
         <div className="gta">
             <Header active={active} />
+            <Rain />
             <main ref={main} tabIndex={-1} className="g-main">
                 <Page />
             </main>
             {active === 'home' && <CertStrip heading />}
             {active === 'contact' && <CertStrip />}
             {wipe && <div key={wipe.key} className="g-wipe" aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setWipe(null) }}><span>{wipe.label}</span></div>}
-            {loading && <Loading onDone={finishLoading} />}
+            {intro && <Loading onDone={finishIntro} short={intro === 'switch'} />}
         </div>
     )
 }

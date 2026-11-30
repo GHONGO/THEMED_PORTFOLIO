@@ -38,6 +38,8 @@ export default function useCamera(figRef, svgRef, W, H) {
 
     const zoomCenter = useCallback((f) => zoomAt(f, W / 2, H / 2, true), [zoomAt, W, H])
     const reset = useCallback(() => animateTo({ k: 1, x: 0, y: 0 }), [animateTo])
+    // glide so the world point (x, y) sits in the middle of the view at zoom k
+    const focus = useCallback((x, y, k) => animateTo({ k, x: W / 2 - x * k, y: H / 2 - y * k }), [animateTo, W, H])
 
     useEffect(() => {
         const el = figRef.current, svg = svgRef.current
@@ -52,7 +54,7 @@ export default function useCamera(figRef, svgRef, W, H) {
             zoomAt(Math.exp(-e.deltaY * 0.0016), v.x, v.y, false)
         }
         const onDown = (e) => {
-            if (e.target.closest('button')) return // map buttons keep their own clicks
+            if (e.target.closest('button, [data-nodrag]')) return // buttons and pins keep their own clicks
             ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY })
             if (e.pointerType === 'mouse' || camRef.current.k > 1 || ptrs.size > 1) el.setPointerCapture?.(e.pointerId)
         }
@@ -102,5 +104,5 @@ export default function useCamera(figRef, svgRef, W, H) {
         }
     }, [figRef, svgRef, W, H, set, zoomAt, animateTo])
 
-    return { cam, zoomCenter, reset }
+    return { cam, zoomCenter, reset, focus }
 }

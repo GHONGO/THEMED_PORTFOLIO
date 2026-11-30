@@ -1,11 +1,12 @@
 import React from 'react'
 
 // Mission briefing: a native <dialog> (focus trap, Esc to close and backdrop come free).
+// `ref` can be an object ref or a callback ref - closing never depends on it.
 export default function Briefing({ project: p, ref }) {
     const level = { Easy: 'g-ok', Medium: 'g-warn', Hard: 'g-bad' }[p.difficulty] || ''
-    const close = () => ref.current?.close()
+    const close = (e) => e.currentTarget.closest('dialog').close()
     return (
-        <dialog ref={ref} className="g-brief cut-a" aria-labelledby={`brief-${p.id}`} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+        <dialog ref={ref} className="g-brief cut-a" aria-labelledby={`brief-${p.id}`} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
             <div className="g-brief-in">
                 <p className="g-kicker">Mission briefing</p>
                 <h2 id={`brief-${p.id}`} className="g-h g-h--xl">{p.title}</h2>

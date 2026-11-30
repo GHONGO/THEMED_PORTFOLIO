@@ -108,3 +108,21 @@
   .g-callout .c-main b { font-size: 0.95rem; }
   .g-callout em { display: none; }
 }
+
+/* projects map: districts + pins */
+.g-scan--projects { height: clamp(320px, 46vw, 520px); }
+.g-district { fill: rgba(56, 225, 242, 0.05); stroke: #38e1f2; stroke-width: 1.5; stroke-dasharray: 5 6; opacity: 0.45; transition: opacity 0.3s; pointer-events: none; }
+.g-district[data-on] { fill: rgba(56, 225, 242, 0.12); opacity: 1; animation: g-dash 1.2s linear infinite; }
+.g-pin { cursor: pointer; }
+.g-pin-hit { fill: transparent; }
+.g-pin-halo { fill: none; stroke: var(--c); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: g-ping 2.2s ease-out infinite; }
+.g-pin-dot { fill: var(--c); stroke: #06100c; stroke-width: 2.5; transition: filter 0.15s; }
+.g-pin-core { fill: #06100c; }
+.g-pin:hover .g-pin-dot { filter: brightness(1.3) drop-shadow(0 0 6px var(--c)); }
+.g-pin-label { font-family: var(--f-display); font-size: 17px; letter-spacing: 0.05em; text-transform: uppercase; fill: #f1f1ec; stroke: #050807; stroke-width: 4px; paint-order: stroke; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+.g-pin:hover .g-pin-label, [data-deep] .g-pin-label { opacity: 1; }
+.g-legend { display: flex; gap: 10px; padding: 2px 8px; background: rgba(0, 0, 0, 0.6); }
+.g-legend i { display: inline-flex; align-items: center; gap: 5px; font-style: normal; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--g-dim); }
+.g-legend i::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.g-wanted b { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #cfe3da; }
+@media (max-width: 640px) { .g-scan--projects { height: clamp(210px, 56vw, 280px); } }
