@@ -7,14 +7,19 @@ and nothing here leaks into Classic (all styles are scoped under `.gta`).
 
 | File | Role |
 |------|------|
+| `App.jsx` | Owns the GTA loading screen outside the lazy page boundary, including the 404 variant and slow page loads |
 | `GtaLayout.jsx` | The shell for `/`. Reads the URL hash, shows one screen at a time, runs the transition wipe, the 1-5 shortcuts, and the first-visit loading screen |
-| `Header.jsx` | HUD bar: logo, nav tabs, theme switcher, radar, money. Also loads the theme fonts |
+| `Header.jsx` | HUD bar: logo, nav tabs, theme switcher, radar, money |
 | `Hud.jsx` | `Radar` (rotating sweep), `Money` (counts up as you earn), `Toasts` (achievement pop-ups) |
 | `Home.jsx` `About.jsx` `Projects.jsx` `Certifications.jsx` `Contact.jsx` | The five screens |
 | `MissionCard.jsx` | A project shown as a "mission". "Select mission" opens its briefing |
 | `Briefing.jsx` | Mission briefing, built on a native `<dialog>` (Esc, backdrop click, focus trap for free) |
 | `parts.jsx` | Shared bits: `Portrait`, hexagon `Hex` badge, scrolling `CertStrip` |
-| `Loading.jsx` | Shared loading screen (skippable). The app shows it for first visits, theme switches, and while a GTA 404 route loads |
+| `Loading.jsx` | Loading screen (skippable). Picks its wording and look from `loadingVariants.js` (`general`, `lost` for the 404). `App.jsx` owns it, so it also covers the lazy-load wait |
+| `loadingVariants.js` | Text, tips, status stages and weather for each loading screen. Add an entry to make a new one |
+| `loading.css` | Eagerly loaded styles for the loading screen, available before lazy GTA page styles |
+| `useIntro.js` | Decides when the first-visit or theme-switch intro plays |
+| `useGtaFonts.js` | Loads the GTA fonts once (index.html also starts them early) |
 | `game.js` | Tiny persisted store: money, achievements, screens visited, weather |
 | `Rain.jsx` | Canvas weather: clear / rain / storm (with lightning). Also rains on the loading screen |
 | `PauseMenu.jsx` | Esc / Menu button: stats, achievements, controls, settings (theme, weather, reset) |
@@ -27,7 +32,7 @@ and nothing here leaks into Classic (all styles are scoped under `.gta`).
 | `useCamera.js` | Zoom + pan: wheel, drag, pinch, keyboard, animated buttons |
 | `useChopper.js` | Helicopter behaviour loop (patrol, pursue, lock-on, evade, crash) |
 | `Chopper.jsx` | The helicopter sprite (original vector art) |
-| `gta.css` | Theme tokens, shapes, header, cards, pages, HUD, loading, transitions, briefing |
+| `gta.css` | Theme tokens, shapes, header, cards, pages, HUD, transitions, briefing |
 | `map.css` | Only the 404 map and helicopter (loaded with the 404 page only) |
 
 ## How screens work
@@ -56,7 +61,7 @@ working.
 | Money | Starts at `$106800`. +$25 for each new screen, plus achievement rewards. Counts up smoothly |
 | Achievements (10) | Full tour, Mission briefing, Cartographer, Data pack, Decrypted, Direct dispatch, Weather report, Lost in Los Santos, Ghost, Air support down |
 | Persistence | `localStorage` key `gta-game` (money earned, unlocked achievements, screens seen) |
-| Loading screen | 4.2 s on first visit, 3 s on theme switches, and 3 s while a GTA 404 route loads; otherwise none on plain reloads. Reduced-motion preference shortens it to 300 ms. Skip with the button, Enter, or Esc |
+| Loading screen | 4.2 s on the first visit and 3 s on theme switches or GTA 404 routes. On plain reloads, it appears only if the lazy page is still loading after 250 ms, and hides when the page is ready. Reduced-motion preference shortens the timer to 300 ms. Skip with the button, Enter, or Esc |
 | Shortcuts | **1-5** switch screens, **R** cycles the weather, **Esc** opens the pause menu. Ignored while typing in a form field or when a dialog is open |
 | Weather | Clear / Rain / Storm, saved with the game state. Off for visitors who prefer reduced motion |
 | Pause menu | Four tabs: Stats, Achievements (locked/unlocked), Controls, Settings. The Menu button replaces Esc on phones |

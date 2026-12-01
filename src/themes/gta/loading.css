@@ -108,3 +108,52 @@
   pointer-events: none;
   opacity: 0.5;
 }
+
+.g-loading .g-load-kicker {
+  margin: 0;
+  padding: 2px 12px;
+  border: 1px solid var(--g-green);
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g-green);
+}
+
+/* ---- 404 variant: red alert palette, glitching title, hazard-striped bar, scanning line ---- */
+.g-loading--lost {
+  --g-green: #ff5a4f;
+  --g-green-d: #b8392f;
+  background:
+    radial-gradient(800px 400px at 50% 40%, rgba(239, 68, 68, 0.2), transparent 70%),
+    #090606;
+}
+.g-loading--lost .g-load-title { animation: g-load-glitch 2.6s steps(1) infinite; }
+.g-loading--lost .g-load-bar i {
+  background: repeating-linear-gradient(135deg, var(--g-green) 0 8px, #7a1f19 8px 16px);
+  background-size: 22.6px 22.6px;
+  animation: g-load-stripes 0.6s linear infinite;
+}
+.g-loading--lost::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 3px;
+  background: rgba(255, 90, 79, 0.35);
+  box-shadow: 0 0 14px rgba(255, 90, 79, 0.6);
+  pointer-events: none;
+  animation: g-load-scan 2.8s linear infinite;
+}
+@keyframes g-load-scan { to { top: 100%; } }
+@keyframes g-load-stripes { to { background-position: 22.6px 0; } }
+@keyframes g-load-glitch {
+  0%, 92%, 100% { transform: none; text-shadow: none; }
+  93% { transform: translateX(-4px); text-shadow: 3px 0 #38e1f2, -3px 0 #ff5a4f; }
+  96% { transform: translateX(3px); text-shadow: -3px 0 #38e1f2, 3px 0 #ff5a4f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-loading--lost .g-load-title, .g-loading--lost .g-load-bar i, .g-loading--lost::after { animation: none; }
+}

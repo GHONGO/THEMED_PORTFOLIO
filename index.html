@@ -13,8 +13,20 @@
         var r = document.documentElement, t = localStorage.getItem('theme');
         if (t) r.dataset.theme = t;
         if (localStorage.getItem('mode') === 'dark') r.classList.add('dark');
+        if (t === 'gta') {
+          // start the GTA fonts now so the loading screen never swaps fonts mid-animation
+          var f = document.createElement('link');
+          f.rel = 'stylesheet';
+          f.setAttribute('data-gta-fonts', '');
+          f.href = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&display=swap';
+          document.head.appendChild(f);
+        }
       } catch (e) {}
     </script>
+    <style>
+      /* GTA is dark-only. Paint it dark right away so a reload (or a 404) never flashes white while the JavaScript loads. */
+      html[data-theme='gta'], html[data-theme='gta'] body { background: #060908; color-scheme: dark; }
+    </style>
 
     <!-- Fonts (the GTA theme loads its own fonts only when it is used) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
